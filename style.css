@@ -1,0 +1,283 @@
+/* ============================================================
+   style.css —— 只负责“长什么样”
+   ============================================================ */
+
+/* 全局盒模型：防止 padding / width 把页面撑出屏幕 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%; /* 防止 iPhone 自动放大文字 */
+}
+
+/* ---------- 页面整体 ---------- */
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 12px;
+  padding-top: max(12px, env(safe-area-inset-top));
+  padding-right: max(12px, env(safe-area-inset-right));
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  padding-left: max(12px, env(safe-area-inset-left));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f2f4f7;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #1f2329;
+  overflow-x: hidden;
+}
+
+/* 日历卡片：桌面 360px，手机上自动适应屏幕宽度 */
+.calendar {
+  width: min(360px, 100%);
+  max-width: 100%;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- 顶部：上一月 / 标题 / 下一月 ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: clamp(16px, 4.6vw, 20px);
+  font-weight: 600;
+  text-align: center;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.nav-btn {
+  border: none;
+  background: #eef2ff;
+  color: #3451b2;
+  font-size: 15px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+  min-height: 44px;          /* 按钮至少 44px 高，方便手指点击 */
+  min-width: 44px;
+  flex-shrink: 0;            /* 不被标题挤压 */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav-btn:hover {
+  background: #dbe4ff;
+}
+
+.nav-btn:active {
+  background: #dbe4ff;
+}
+
+/* ---------- 星期标题行 ---------- */
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin-bottom: 6px;
+}
+
+.weekdays div {
+  text-align: center;
+  font-size: 13px;
+  color: #8a8f99;
+  padding: 4px 0;
+  min-width: 0;
+}
+
+/* ---------- 日期网格 ---------- */
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr)); /* 7 列等宽，内容不撑破 */
+  gap: 3px;
+}
+
+/* 单个日期格子 */
+.day {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;              /* 关键：防止长文字撑宽列导致横向溢出 */
+  min-height: 48px;          /* 适合手指点击的高度 */
+  padding: 4px 2px;
+  font-size: 16px;           /* 日期数字清晰可读 */
+  line-height: 1.2;
+  border-radius: 8px;
+  cursor: pointer;
+  overflow: hidden;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 空格子 */
+.day.empty {
+  background: transparent;
+  cursor: default;
+}
+
+/* 今天的日期 */
+.day.today {
+  background: #3451b2;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.day:hover {
+  background: #eef2ff;
+}
+
+.day.today:hover {
+  background: #3451b2;
+}
+
+/* 日期格子里的排班文字 */
+.day-info {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.15;
+  color: #3451b2;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.day.today .day-info {
+  color: #ffffff;
+}
+
+/* ============================================================
+   排班弹窗
+   ============================================================ */
+.modal-mask {
+  display: none;
+  position: fixed;
+  inset: 0;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.35);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-mask.open {
+  display: flex;
+}
+
+.modal-box {
+  width: min(320px, 100%);
+  max-width: 100%;
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.modal-box h3 {
+  margin: 0 0 2px;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.modal-box label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  color: #555;
+}
+
+.modal-box select,
+.modal-box input {
+  width: 100%;
+  min-height: 44px;          /* 输入框也方便点击 */
+  padding: 10px 12px;
+  border: 1px solid #d0d5dd;
+  border-radius: 6px;
+  font-size: 16px;           /* iOS 下小于 16px 会自动放大页面，16px 可避免 */
+  color: #1f2329;
+  background-color: #ffffff;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.modal-actions button {
+  border: none;
+  border-radius: 6px;
+  padding: 10px 16px;
+  font-size: 16px;
+  cursor: pointer;
+  background: #eef2ff;
+  color: #3451b2;
+  min-height: 44px;          /* 弹窗按钮至少 44px 高 */
+  min-width: 64px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.modal-actions .btn-primary {
+  background: #3451b2;
+  color: #ffffff;
+}
+
+.modal-actions .btn-danger {
+  background: #fee2e2;
+  color: #b91c1c;
+  margin-right: auto;
+}
+
+/* ---------- 小屏 iPhone 微调 ---------- */
+@media (max-width: 390px) {
+  .calendar {
+    padding: 14px 12px;
+    border-radius: 14px;
+  }
+
+  .days {
+    gap: 2px;
+  }
+
+  .day {
+    min-height: 48px;
+    padding: 4px 1px;
+    font-size: 15px;
+  }
+
+  .day-info {
+    font-size: 11px;
+  }
+
+  .nav-btn {
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+}

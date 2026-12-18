@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 让页面在手机上也能正常缩放显示 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的日历排班</title>
+
+  <!-- 引入样式文件：负责页面的外观 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="calendar">
+    <!-- 顶部导航栏：上一月 / 当前年月 / 下一月 -->
+    <div class="header">
+      <button class="nav-btn" id="prevBtn">上一月</button>
+      <h1 id="title">加载中…</h1>
+      <button class="nav-btn" id="nextBtn">下一月</button>
+    </div>
+
+    <!-- 星期标题：周一到周日 -->
+    <div class="weekdays">
+      <div>一</div>
+      <div>二</div>
+      <div>三</div>
+      <div>四</div>
+      <div>五</div>
+      <div>六</div>
+      <div>日</div>
+    </div>
+
+    <!-- 日期格子由 app.js 动态生成 -->
+    <div class="days" id="days"></div>
+  </div>
+
+  <!-- 新增：点击日期后弹出的排班输入框 -->
+  <div class="modal-mask" id="shiftModal">
+    <div class="modal-box">
+      <h3 id="modalDateTitle">填写排班</h3>
+      <label>
+        班次
+        <select id="shiftInput">
+          <option value="">请选择</option>
+          <option value="早">早</option>
+          <option value="中">中</option>
+          <option value="晚">晚</option>
+        </select>
+      </label>
+      <label>
+        人员
+        <input type="text" id="personInput" placeholder="输入人员">
+      </label>
+      <label>
+        备注
+        <input type="text" id="noteInput" placeholder="输入备注">
+      </label>
+      <div class="modal-actions">
+        <!-- 新增：删除按钮，只有已有排班时才显示 -->
+        <button type="button" id="deleteShiftBtn" class="btn-danger" style="display: none;">删除</button>
+        <button type="button" id="cancelShiftBtn">取消</button>
+        <button type="button" id="saveShiftBtn" class="btn-primary">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 引入脚本文件：负责生成日历和按钮交互，放在 body 末尾保证元素已存在 -->
+  <script src="app.js"></script>
+</body>
+</html>
